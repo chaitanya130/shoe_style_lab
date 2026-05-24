@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA — Crafted Beyond Motion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+
+  <!-- Loading Screen -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-line"></div>
+      <span class="loader-brand">AURA</span>
+      <div class="loader-progress"><div class="loader-fill" id="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-brand">AURA</div>
+    <div class="nav-links">
+      <a href="#craftsmanship">Craft</a>
+      <a href="#collection">Collection</a>
+      <a href="#story">Story</a>
+    </div>
+    <div class="nav-cta">Acquire</div>
+  </nav>
+
+  <!-- SECTION 1: HERO -->
+  <section class="section hero-section" id="hero">
+    <canvas id="particle-canvas"></canvas>
+    <div class="hero-spotlight"></div>
+    <div class="hero-glow-ring"></div>
+
+    <div class="shoe-container" id="shoe-hero">
+      <div class="shoe-shadow"></div>
+      <div class="shoe-wrap">
+        <svg class="shoe-svg" viewBox="0 0 520 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sole -->
+          <ellipse cx="260" cy="295" rx="185" ry="18" fill="#1a1208" opacity="0.6"/>
+          <!-- Midsole -->
+          <path d="M85 265 Q130 278 260 278 Q390 278 435 265 L440 250 Q390 263 260 263 Q130 263 80 250 Z" fill="#2a1f0a"/>
+          <path d="M80 250 Q130 263 260 263 Q390 263 440 250 L442 238 Q392 250 260 250 Q128 250 78 238 Z" fill="#3d2e10"/>
+          <!-- Main upper body -->
+          <path d="M95 245 Q95 180 140 145 Q180 115 230 108 L290 105 Q350 103 390 125 Q430 148 440 200 L440 245 Z" fill="#111111"/>
+          <!-- Leather panels overlay -->
+          <path d="M140 145 Q180 115 230 108 L280 107 Q280 160 260 200 Q235 230 200 242 Q165 248 140 245 Z" fill="#161616"/>
+          <path d="M280 107 L310 107 Q360 108 400 130 Q420 148 430 180 Q415 200 380 215 Q345 228 300 238 Q270 245 260 245 Q260 200 280 160 Z" fill="#0e0e0e"/>
+          <!-- Toe box -->
+          <path d="M95 245 Q95 205 120 180 Q140 162 165 155 Q155 175 148 210 Q140 232 135 245 Z" fill="#1a1a1a"/>
+          <!-- Heel counter -->
+          <path d="M410 165 Q435 190 440 220 L440 245 Q420 245 405 240 Q398 225 400 200 Q402 183 410 165 Z" fill="#141414"/>
+          <!-- Mesh texture overlay - toe area -->
+          <path d="M145 175 Q175 150 220 140 Q250 135 265 135 Q255 165 240 188 Q215 212 185 225 Q165 232 148 235 Q146 210 145 175 Z" fill="url(#meshGrad)" opacity="0.4"/>
+          <!-- Lace area -->
+          <path d="M175 132 Q215 118 260 115 Q300 113 335 118 Q340 125 335 140 Q300 132 260 130 Q220 128 180 140 Z" fill="#1e1e1e"/>
+          <!-- Laces -->
+          <path d="M185 135 L185 145" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M200 130 L200 142" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M215 127 L215 140" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M230 125 L230 138" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M245 124 L245 137" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M260 123 L260 136" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M275 123 L275 136" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M290 124 L290 137" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M305 126 L305 139" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M320 129 L320 142" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Cross laces -->
+          <path d="M185 140 L200 135" stroke="#c9963d" stroke-width="0.8"/>
+          <path d="M200 137 L215 133" stroke="#c9963d" stroke-width="0.8"/>
+          <path d="M215 136 L230 132" stroke="#c9963d" stroke-width="0.8"/>
+          <path d="M230 131 L245 129" stroke="#c9963d" stroke-width="0.8"/>
+          <path d="M245 130 L260 129" stroke="#c9963d" stroke-width="0.8"/>
+          <path d="M260 129 L275 130" stroke="#c9963d" stroke-width="0.8"/>
+          <path d="M275 130 L290 131" stroke="#c9963d" stroke-width="0.8"/>
+          <path d="M290 133 L305 132" stroke="#c9963d" stroke-width="0.8"/>
+          <path d="M305 135 L320 135" stroke="#c9963d" stroke-width="0.8"/>
+          <!-- Tongue -->
+          <path d="M220 115 Q260 110 300 115 Q298 145 260 150 Q222 145 220 115 Z" fill="#181818"/>
+          <!-- Logo area -->
+          <text x="240" y="205" font-family="serif" font-size="11" fill="#d4a853" opacity="0.7" letter-spacing="3">AURA</text>
+          <!-- Stitching detail -->
+          <path d="M148 180 Q180 155 225 148" stroke="#2a2a2a" stroke-width="0.8" stroke-dasharray="3,3" fill="none"/>
+          <path d="M148 200 Q175 178 215 170" stroke="#2a2a2a" stroke-width="0.8" stroke-dasharray="3,3" fill="none"/>
+          <!-- Rim light effect -->
+          <path d="M95 245 Q95 205 120 180 Q140 162 165 155 Q195 140 230 132 Q260 125 300 124 Q340 124 375 138 Q405 150 422 172 Q438 195 440 225 L440 245" stroke="#d4a853" stroke-width="0.5" fill="none" opacity="0.3"/>
+          <!-- Eyelets - metallic tips -->
+          <circle cx="185" cy="145" r="3" fill="#8b6914"/>
+          <circle cx="185" cy="145" r="1.5" fill="#d4a853"/>
+          <circle cx="200" cy="140" r="3" fill="#8b6914"/>
+          <circle cx="200" cy="140" r="1.5" fill="#d4a853"/>
+          <circle cx="215" cy="137" r="3" fill="#8b6914"/>
+          <circle cx="215" cy="137" r="1.5" fill="#d4a853"/>
+          <circle cx="230" cy="135" r="3" fill="#8b6914"/>
+          <circle cx="230" cy="135" r="1.5" fill="#d4a853"/>
+          <circle cx="245" cy="133" r="3" fill="#8b6914"/>
+          <circle cx="245" cy="133" r="1.5" fill="#d4a853"/>
+          <circle cx="260" cy="132" r="3" fill="#8b6914"/>
+          <circle cx="260" cy="132" r="1.5" fill="#d4a853"/>
+          <circle cx="275" cy="133" r="3" fill="#8b6914"/>
+          <circle cx="275" cy="133" r="1.5" fill="#d4a853"/>
+          <circle cx="290" cy="135" r="3" fill="#8b6914"/>
+          <circle cx="290" cy="135" r="1.5" fill="#d4a853"/>
+          <circle cx="305" cy="138" r="3" fill="#8b6914"/>
+          <circle cx="305" cy="138" r="1.5" fill="#d4a853"/>
+          <circle cx="320" cy="142" r="3" fill="#8b6914"/>
+          <circle cx="320" cy="142" r="1.5" fill="#d4a853"/>
+          <!-- Amber spotlight glow on upper -->
+          <ellipse cx="200" cy="160" rx="70" ry="50" fill="#d4a853" opacity="0.03"/>
+          <defs>
+            <radialGradient id="meshGrad" cx="50%" cy="50%">
+              <stop offset="0%" stop-color="#d4a853" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero-text" id="hero-text">
+      <div class="hero-eyebrow" data-reveal>The New Standard</div>
+      <h1 class="hero-headline" data-reveal>
+        <span class="line">Crafted</span>
+        <span class="line italic">Beyond</span>
+        <span class="line">Motion.</span>
+      </h1>
+      <p class="hero-sub" data-reveal>Where silence meets velocity.</p>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- SECTION 2: EXPLODED VIEW -->
+  <section class="section exploded-section" id="exploded">
+    <div class="section-label">02 — Architecture</div>
+    <div class="explode-container" id="explode-container">
+      <!-- Outsole -->
+      <div class="explode-part part-outsole" id="part-outsole">
+        <svg viewBox="0 0 380 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="190" cy="28" rx="180" ry="22" fill="#1a1208" stroke="#d4a853" stroke-width="0.4" stroke-opacity="0.4"/>
+          <text x="190" y="32" text-anchor="middle" font-family="Inter" font-size="8" fill="#d4a853" opacity="0.6" letter-spacing="2">CARBON RUBBER OUTSOLE</text>
+        </svg>
+      </div>
+      <!-- Midsole -->
+      <div class="explode-part part-midsole" id="part-midsole">
+        <svg viewBox="0 0 380 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 20 Q90 8 190 8 Q290 8 370 20 Q290 32 190 32 Q90 32 10 20 Z" fill="#2d2007" stroke="#d4a853" stroke-width="0.4" stroke-opacity="0.5"/>
+          <text x="190" y="24" text-anchor="middle" font-family="Inter" font-size="8" fill="#d4a853" opacity="0.6" letter-spacing="2">FOAM MIDSOLE CORE</text>
+        </svg>
+      </div>
+      <!-- Upper main -->
+      <div class="explode-part part-upper" id="part-upper">
+        <svg viewBox="0 0 380 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M35 155 Q35 95 70 62 Q105 32 155 24 Q195 18 235 20 Q285 22 320 50 Q350 75 360 120 L360 155 Z" fill="#141414" stroke="#d4a853" stroke-width="0.4" stroke-opacity="0.5"/>
+          <text x="190" y="120" text-anchor="middle" font-family="Inter" font-size="8" fill="#d4a853" opacity="0.6" letter-spacing="2">PREMIUM LEATHER UPPER</text>
+        </svg>
+      </div>
+      <!-- Lace system -->
+      <div class="explode-part part-laces" id="part-laces">
+        <svg viewBox="0 0 280 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 15 Q70 8 140 8 Q210 8 270 15" stroke="#d4a853" stroke-width="2" fill="none"/>
+          <path d="M25 12 Q85 5 140 5 Q195 5 255 12" stroke="#c9963d" stroke-width="0.8" fill="none" stroke-dasharray="4,4"/>
+          <text x="140" y="25" text-anchor="middle" font-family="Inter" font-size="8" fill="#d4a853" opacity="0.6" letter-spacing="2">WAXED COTTON LACE SYSTEM</text>
+        </svg>
+      </div>
+      <!-- Inner lining -->
+      <div class="explode-part part-lining" id="part-lining">
+        <svg viewBox="0 0 300 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 100 Q30 55 65 35 Q100 15 150 12 Q200 10 235 30 Q265 48 270 80 L270 100 Z" fill="none" stroke="#d4a853" stroke-width="0.6" stroke-opacity="0.4" stroke-dasharray="5,3"/>
+          <text x="150" y="75" text-anchor="middle" font-family="Inter" font-size="8" fill="#d4a853" opacity="0.6" letter-spacing="2">SILK MICROFIBER LINING</text>
+        </svg>
+      </div>
+      <!-- Heel -->
+      <div class="explode-part part-heel" id="part-heel">
+        <svg viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 140 Q15 80 30 45 Q50 15 80 15 Q108 15 112 45 Q118 80 105 140 Z" fill="#0e0e0e" stroke="#d4a853" stroke-width="0.4" stroke-opacity="0.5"/>
+          <text x="60" y="90" text-anchor="middle" font-family="Inter" font-size="7" fill="#d4a853" opacity="0.6" letter-spacing="1.5">HEEL COUNTER</text>
+        </svg>
+      </div>
+    </div>
+    <div class="explode-text">
+      <div class="section-eyebrow" data-reveal-scroll>Deconstructed</div>
+      <h2 class="section-headline" data-reveal-scroll>Six layers.<br/><em>One purpose.</em></h2>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CRAFTSMANSHIP -->
+  <section class="section craft-section" id="craftsmanship">
+    <div class="section-label">03 — Craftsmanship</div>
+    <div class="craft-grid">
+      <div class="craft-item" id="craft-1">
+        <div class="craft-visual">
+          <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#080808"/>
+            <!-- Leather texture simulation -->
+            <path d="M0 0 Q100 20 200 0 Q300 -20 400 0 L400 300 Q300 280 200 300 Q100 320 0 300 Z" fill="#0f0d08"/>
+            <!-- Stitching lines -->
+            <path d="M40 60 Q200 45 360 60" stroke="#d4a853" stroke-width="1.5" stroke-dasharray="6,4" fill="none" opacity="0.8"/>
+            <path d="M40 90 Q200 75 360 90" stroke="#c9963d" stroke-width="1.2" stroke-dasharray="6,4" fill="none" opacity="0.6"/>
+            <path d="M40 120 Q200 105 360 120" stroke="#d4a853" stroke-width="1.5" stroke-dasharray="6,4" fill="none" opacity="0.8"/>
+            <path d="M40 150 Q200 135 360 150" stroke="#c9963d" stroke-width="1.2" stroke-dasharray="6,4" fill="none" opacity="0.5"/>
+            <!-- Leather grain -->
+            <circle cx="100" cy="80" r="1" fill="#d4a853" opacity="0.2"/>
+            <circle cx="150" cy="95" r="0.8" fill="#d4a853" opacity="0.15"/>
+            <circle cx="220" cy="75" r="1.2" fill="#d4a853" opacity="0.2"/>
+            <circle cx="280" cy="88" r="0.9" fill="#d4a853" opacity="0.18"/>
+            <circle cx="320" cy="72" r="1" fill="#d4a853" opacity="0.22"/>
+            <!-- Amber light sweep -->
+            <ellipse cx="200" cy="120" rx="180" ry="60" fill="#d4a853" opacity="0.04"/>
+          </svg>
+        </div>
+        <div class="craft-label">Hand Stitching</div>
+        <div class="craft-detail">280 individual stitches per panel</div>
+      </div>
+
+      <div class="craft-item" id="craft-2">
+        <div class="craft-visual">
+          <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#060606"/>
+            <!-- Leather close up macro -->
+            <path d="M0 80 Q80 60 160 80 Q240 100 320 80 Q370 68 400 75 L400 225 Q370 232 320 220 Q240 200 160 220 Q80 240 0 220 Z" fill="#0c0a06"/>
+            <!-- Grain pattern -->
+            <path d="M20 120 Q60 110 100 120 Q140 130 180 120 Q220 110 260 120 Q300 130 340 120 Q370 113 400 118" stroke="#1a1506" stroke-width="3" fill="none"/>
+            <path d="M20 135 Q60 125 100 135 Q140 145 180 135 Q220 125 260 135 Q300 145 340 135 Q370 128 400 133" stroke="#1a1506" stroke-width="3" fill="none"/>
+            <path d="M20 150 Q60 140 100 150 Q140 160 180 150 Q220 140 260 150 Q300 160 340 150" stroke="#1a1506" stroke-width="2.5" fill="none"/>
+            <!-- Pore-like details -->
+            <circle cx="80" cy="140" r="2" fill="#000000" opacity="0.5"/>
+            <circle cx="130" cy="128" r="1.5" fill="#000000" opacity="0.4"/>
+            <circle cx="175" cy="145" r="2" fill="#000000" opacity="0.5"/>
+            <circle cx="230" cy="132" r="1.8" fill="#000000" opacity="0.4"/>
+            <circle cx="285" cy="148" r="2" fill="#000000" opacity="0.5"/>
+            <circle cx="330" cy="136" r="1.5" fill="#000000" opacity="0.4"/>
+            <!-- Warm light on leather -->
+            <ellipse cx="200" cy="150" rx="150" ry="40" fill="#d4a853" opacity="0.05"/>
+          </svg>
+        </div>
+        <div class="craft-label">Full-Grain Leather</div>
+        <div class="craft-detail">Vegetable-tanned Florentine calf</div>
+      </div>
+
+      <div class="craft-item" id="craft-3">
+        <div class="craft-visual">
+          <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#050505"/>
+            <!-- Sole edge detail -->
+            <path d="M30 150 Q200 120 370 150 Q200 180 30 150 Z" fill="#141008"/>
+            <!-- Concentric sole rings -->
+            <ellipse cx="200" cy="150" rx="170" ry="28" fill="none" stroke="#2a1f08" stroke-width="3"/>
+            <ellipse cx="200" cy="150" rx="155" ry="24" fill="none" stroke="#3d2e10" stroke-width="2"/>
+            <ellipse cx="200" cy="150" rx="140" ry="20" fill="none" stroke="#4a3812" stroke-width="2"/>
+            <ellipse cx="200" cy="150" rx="120" ry="16" fill="none" stroke="#5a4418" stroke-width="1.5"/>
+            <!-- Carbon tread pattern -->
+            <rect x="60" y="142" width="12" height="16" rx="2" fill="#0a0804" stroke="#d4a853" stroke-width="0.3" stroke-opacity="0.3"/>
+            <rect x="80" y="139" width="12" height="22" rx="2" fill="#0a0804" stroke="#d4a853" stroke-width="0.3" stroke-opacity="0.3"/>
+            <rect x="100" y="137" width="12" height="26" rx="2" fill="#0a0804" stroke="#d4a853" stroke-width="0.3" stroke-opacity="0.3"/>
+            <rect x="280" y="137" width="12" height="26" rx="2" fill="#0a0804" stroke="#d4a853" stroke-width="0.3" stroke-opacity="0.3"/>
+            <rect x="300" y="139" width="12" height="22" rx="2" fill="#0a0804" stroke="#d4a853" stroke-width="0.3" stroke-opacity="0.3"/>
+            <rect x="320" y="142" width="12" height="16" rx="2" fill="#0a0804" stroke="#d4a853" stroke-width="0.3" stroke-opacity="0.3"/>
+            <!-- Amber glow along edge -->
+            <path d="M30 150 Q200 120 370 150" stroke="#d4a853" stroke-width="0.8" fill="none" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="craft-label">Carbon Sole</div>
+        <div class="craft-detail">Aerospace-grade composite layering</div>
+      </div>
+    </div>
+    <div class="craft-headline-block">
+      <p class="craft-quote" data-reveal-scroll>"Every detail<br/><em>is an intention.</em>"</p>
+    </div>
+  </section>
+
+  <!-- SECTION 4: MATERIAL STORY -->
+  <section class="section material-section" id="material">
+    <div class="section-label">04 — Materials</div>
+    <div class="material-orbit" id="material-orbit">
+      <div class="orbit-center">
+        <svg class="orbit-shoe" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M55 170 Q55 110 90 80 Q120 55 158 48 L188 46 Q230 44 258 68 Q285 92 290 130 L290 170 Z" fill="#111111"/>
+          <path d="M90 80 Q120 55 158 48 L185 48 Q185 100 165 130 Q145 155 120 163 Q98 168 90 168 Z" fill="#161616"/>
+          <path d="M185 48 L205 48 Q238 50 262 70 Q280 88 285 115 Q272 130 248 140 Q220 150 195 156 Q175 160 165 160 Q165 115 185 80 Z" fill="#0e0e0e"/>
+          <path d="M55 168 L290 168 Q290 180 260 185 Q200 190 145 188 Q95 185 65 180 Z" fill="#1a1208"/>
+          <path d="M55 155 Q105 162 162 162 Q220 162 270 155 L275 148 Q225 155 162 155 Q99 155 50 148 Z" fill="#2d2007"/>
+          <path d="M135 50 Q162 44 192 46 Q190 70 175 88 Q162 100 148 105 Q138 108 135 107 Q133 80 135 50 Z" fill="#181818"/>
+          <path d="M108 62 Q117 56 130 52 L130 62 Q120 66 112 74" stroke="#d4a853" stroke-width="0.6" fill="none" opacity="0.5"/>
+          <path d="M108 74 Q120 66 135 62 L135 74 Q122 79 115 88" stroke="#d4a853" stroke-width="0.6" fill="none" opacity="0.5"/>
+          <text x="165" y="128" font-family="serif" font-size="7" fill="#d4a853" opacity="0.6" letter-spacing="2">AURA</text>
+          <path d="M55 168 Q55 128 80 105 Q100 88 122 82" stroke="#d4a853" stroke-width="0.4" fill="none" opacity="0.2"/>
+        </svg>
+      </div>
+      <div class="orbit-item mat-leather" style="--angle:0deg;--dist:240px">
+        <div class="mat-card">
+          <div class="mat-texture leather-tex"></div>
+          <span>Florentine<br/>Leather</span>
+        </div>
+      </div>
+      <div class="orbit-item mat-mesh" style="--angle:51.4deg;--dist:240px">
+        <div class="mat-card">
+          <div class="mat-texture mesh-tex"></div>
+          <span>Technical<br/>Mesh</span>
+        </div>
+      </div>
+      <div class="orbit-item mat-foam" style="--angle:102.8deg;--dist:240px">
+        <div class="mat-card">
+          <div class="mat-texture foam-tex"></div>
+          <span>Memory<br/>Foam</span>
+        </div>
+      </div>
+      <div class="orbit-item mat-rubber" style="--angle:154.3deg;--dist:240px">
+        <div class="mat-card">
+          <div class="mat-texture rubber-tex"></div>
+          <span>Carbon<br/>Rubber</span>
+        </div>
+      </div>
+      <div class="orbit-item mat-silk" style="--angle:205.7deg;--dist:240px">
+        <div class="mat-card">
+          <div class="mat-texture silk-tex"></div>
+          <span>Silk<br/>Microfiber</span>
+        </div>
+      </div>
+      <div class="orbit-item mat-gold" style="--angle:257.1deg;--dist:240px">
+        <div class="mat-card">
+          <div class="mat-texture gold-tex"></div>
+          <span>Gold<br/>Hardware</span>
+        </div>
+      </div>
+      <div class="orbit-item mat-carbon" style="--angle:308.5deg;--dist:240px">
+        <div class="mat-card">
+          <div class="mat-texture carbon-tex"></div>
+          <span>Carbon<br/>Composite</span>
+        </div>
+      </div>
+    </div>
+    <div class="material-text">
+      <div class="section-eyebrow" data-reveal-scroll>Material Study</div>
+      <h2 class="section-headline" data-reveal-scroll>Seven materials.<br/><em>One harmony.</em></h2>
+    </div>
+  </section>
+
+  <!-- SECTION 5: MOTION ENERGY -->
+  <section class="section motion-section" id="motion">
+    <div class="section-label">05 — Motion</div>
+    <canvas id="motion-canvas"></canvas>
+    <div class="motion-shoe-wrap" id="motion-shoe">
+      <svg class="shoe-svg-motion" viewBox="0 0 520 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M85 245 Q85 180 130 145 Q170 115 220 108 L280 105 Q340 103 380 125 Q420 148 430 200 L430 245 Z" fill="#111111"/>
+        <path d="M130 145 Q170 115 220 108 L270 107 Q270 158 252 196 Q228 226 195 238 Q162 246 135 243 Z" fill="#161616"/>
+        <path d="M270 107 L300 107 Q350 108 390 130 Q412 148 420 178 Q407 198 374 212 Q340 225 295 235 Q268 241 255 241 Q255 196 273 157 Z" fill="#0e0e0e"/>
+        <path d="M85 243 L430 243 Q430 255 400 260 Q340 266 250 264 Q165 262 110 256 Z" fill="#1a1208"/>
+        <path d="M85 232 Q130 240 250 240 Q370 240 430 232 L432 224 Q382 232 250 232 Q118 232 83 224 Z" fill="#2d2007"/>
+        <path d="M168 130 Q203 116 248 113 Q288 111 323 116 Q328 123 323 138 Q288 130 248 128 Q208 126 173 138 Z" fill="#1e1e1e"/>
+        <!-- Laces -->
+        <path d="M173 133 L173 143" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M188 129 L188 141" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M203 126 L203 138" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M218 124 L218 136" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M233 122 L233 135" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M248 121 L248 134" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M263 122 L263 135" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M278 124 L278 137" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M293 127 L293 140" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M308 130 L308 143" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Motion streaks -->
+        <path d="M0 160 Q40 155 80 158" stroke="#d4a853" stroke-width="0.6" fill="none" opacity="0.15"/>
+        <path d="M0 175 Q50 168 85 172" stroke="#d4a853" stroke-width="0.4" fill="none" opacity="0.1"/>
+        <path d="M0 145 Q35 140 78 143" stroke="#d4a853" stroke-width="0.8" fill="none" opacity="0.12"/>
+        <text x="230" y="198" font-family="serif" font-size="9" fill="#d4a853" opacity="0.6" letter-spacing="2">AURA</text>
+        <ellipse cx="248" cy="252" rx="160" ry="12" fill="#d4a853" opacity="0.05"/>
+      </svg>
+    </div>
+    <div class="motion-streaks" id="motion-streaks">
+      <div class="streak s1"></div>
+      <div class="streak s2"></div>
+      <div class="streak s3"></div>
+      <div class="streak s4"></div>
+      <div class="streak s5"></div>
+    </div>
+    <div class="motion-text">
+      <div class="section-eyebrow" data-reveal-scroll>Performance</div>
+      <h2 class="section-headline motion-headline" data-reveal-scroll>Built for<br/><em>velocity.</em></h2>
+    </div>
+  </section>
+
+  <!-- SECTION 6: COLLECTION -->
+  <section class="section collection-section" id="collection">
+    <div class="section-label">06 — Collection</div>
+    <div class="collection-header">
+      <div class="section-eyebrow" data-reveal-scroll>The Collection</div>
+      <h2 class="section-headline" data-reveal-scroll>Three silhouettes.<br/><em>One signature.</em></h2>
+    </div>
+    <div class="collection-grid" id="collection-grid">
+
+      <div class="col-item" id="col-1">
+        <div class="col-shoe">
+          <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 220 Q60 155 105 120 Q145 90 195 83 L255 80 Q315 78 355 102 Q390 126 398 175 L398 220 Z" fill="#0d0d0d"/>
+            <path d="M105 120 Q145 90 195 83 L248 82 Q248 133 228 168 Q206 198 172 208 Q142 215 114 213 Z" fill="#131313"/>
+            <path d="M248 82 L278 82 Q330 83 365 107 Q388 126 395 160 Q380 178 348 190 Q316 202 272 210 Q247 215 235 215 Q235 168 253 128 Z" fill="#0a0a0a"/>
+            <path d="M60 218 L398 218 Q398 230 370 235 Q310 241 235 239 Q162 237 85 232 Z" fill="#150f04"/>
+            <path d="M60 207 Q105 214 235 214 Q363 214 398 207 L400 200 Q355 207 235 207 Q115 207 58 200 Z" fill="#2a1f08"/>
+            <!-- Amber colorway accents -->
+            <path d="M105 120 Q140 98 185 91 Q220 86 248 87 Q238 110 225 130 Q205 152 180 162" stroke="#d4a853" stroke-width="1.5" fill="none" opacity="0.4"/>
+            <path d="M348 150 Q365 162 375 178" stroke="#d4a853" stroke-width="1.5" fill="none" opacity="0.3"/>
+            <text x="200" y="165" font-family="serif" font-size="9" fill="#d4a853" opacity="0.6" letter-spacing="2">AURA</text>
+            <ellipse cx="229" cy="228" rx="155" ry="10" fill="#d4a853" opacity="0.06"/>
+          </svg>
+        </div>
+        <div class="col-info">
+          <div class="col-name">AURA 001</div>
+          <div class="col-edition">Amber Edition</div>
+          <div class="col-price">$1,290</div>
+        </div>
+      </div>
+
+      <div class="col-item featured" id="col-2">
+        <div class="col-badge">SIGNATURE</div>
+        <div class="col-shoe">
+          <svg viewBox="0 0 480 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="240" cy="278" rx="190" ry="8" fill="#1a1208" opacity="0.5"/>
+            <path d="M70 250 Q70 175 115 138 Q158 104 215 96 L280 93 Q348 91 390 118 Q428 143 436 198 L436 250 Z" fill="#111111"/>
+            <path d="M115 138 Q158 104 215 96 L272 95 Q272 152 250 190 Q225 222 188 233 Q155 242 125 240 Z" fill="#181818"/>
+            <path d="M272 95 L308 95 Q365 96 403 123 Q427 145 434 183 Q418 204 384 217 Q348 230 300 240 Q272 246 258 246 Q258 196 278 152 Z" fill="#0e0e0e"/>
+            <path d="M70 248 L436 248 Q436 262 403 268 Q338 275 250 273 Q168 271 100 264 Z" fill="#1a1208"/>
+            <path d="M70 236 Q115 245 258 245 Q400 245 436 236 L438 227 Q392 236 258 236 Q124 236 68 227 Z" fill="#2d2007"/>
+            <!-- White colorway highlights -->
+            <path d="M115 138 Q155 112 205 104 Q238 98 272 99 Q260 125 244 148 Q222 173 193 183" stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.15"/>
+            <path d="M384 173 Q402 188 414 207" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.1"/>
+            <path d="M70 248 Q115 240 258 240 Q400 240 436 248" stroke="#d4a853" stroke-width="1" fill="none" opacity="0.3"/>
+            <text x="246" y="183" font-family="serif" font-size="10" fill="#d4a853" opacity="0.7" letter-spacing="3">AURA</text>
+            <ellipse cx="253" cy="260" rx="175" ry="12" fill="#d4a853" opacity="0.08"/>
+          </svg>
+        </div>
+        <div class="col-info">
+          <div class="col-name">AURA 002</div>
+          <div class="col-edition">Obsidian Edition</div>
+          <div class="col-price">$1,690</div>
+        </div>
+      </div>
+
+      <div class="col-item" id="col-3">
+        <div class="col-shoe">
+          <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M58 222 Q58 155 103 120 Q145 88 197 81 L257 78 Q318 76 357 100 Q392 124 400 173 L400 222 Z" fill="#0d0d0d"/>
+            <path d="M103 120 Q145 88 197 81 L250 80 Q250 132 230 166 Q208 197 173 208 Q142 216 112 213 Z" fill="#0f0f0f"/>
+            <path d="M250 80 L280 80 Q332 81 368 106 Q390 125 397 158 Q382 177 350 190 Q318 202 272 210 Q248 216 237 216 Q237 167 256 127 Z" fill="#0b0b0b"/>
+            <path d="M58 220 L400 220 Q400 233 372 238 Q310 244 235 242 Q162 240 85 234 Z" fill="#150f04"/>
+            <path d="M58 209 Q103 216 235 216 Q365 216 400 209 L402 201 Q356 209 235 209 Q114 209 56 201 Z" fill="#2a1f08"/>
+            <!-- Nude/sand colorway -->
+            <path d="M103 120 Q140 95 188 89 Q222 84 250 85" stroke="#c9a96e" stroke-width="2" fill="none" opacity="0.35"/>
+            <path d="M350 152 Q368 164 378 180" stroke="#c9a96e" stroke-width="2" fill="none" opacity="0.25"/>
+            <text x="200" y="165" font-family="serif" font-size="9" fill="#c9a96e" opacity="0.55" letter-spacing="2">AURA</text>
+            <ellipse cx="229" cy="230" rx="155" ry="9" fill="#c9a96e" opacity="0.05"/>
+          </svg>
+        </div>
+        <div class="col-info">
+          <div class="col-name">AURA 003</div>
+          <div class="col-edition">Dusk Edition</div>
+          <div class="col-price">$1,490</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 7: CINEMATIC FOOTER -->
+  <section class="section footer-section" id="story">
+    <canvas id="footer-canvas"></canvas>
+    <div class="footer-smoke"></div>
+    <div class="footer-shoe-wrap" id="footer-shoe">
+      <svg class="shoe-svg-footer" viewBox="0 0 520 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="260" cy="305" rx="190" ry="10" fill="#d4a853" opacity="0.05"/>
+        <path d="M85 268 Q85 195 133 157 Q175 122 228 114 L292 111 Q356 108 398 135 Q436 161 445 215 L445 268 Z" fill="#0a0a0a"/>
+        <path d="M133 157 Q175 122 228 114 L285 113 Q285 168 262 207 Q238 240 200 252 Q165 260 135 258 Z" fill="#0f0f0f"/>
+        <path d="M285 113 L320 113 Q376 114 413 142 Q440 165 447 204 Q430 225 395 239 Q358 252 308 263 Q280 269 265 269 Q265 216 287 169 Z" fill="#080808"/>
+        <path d="M85 266 L445 266 Q445 280 412 286 Q348 293 260 291 Q175 289 112 282 Z" fill="#1a1208"/>
+        <path d="M85 254 Q133 262 265 262 Q396 262 445 254 L447 245 Q397 253 265 253 Q133 253 83 245 Z" fill="#2d2007"/>
+        <text x="255" y="210" font-family="serif" font-size="12" fill="#d4a853" opacity="0.4" letter-spacing="3">AURA</text>
+        <path d="M85 266 Q133 258 265 258 Q396 258 445 266" stroke="#d4a853" stroke-width="0.5" fill="none" opacity="0.15"/>
+        <ellipse cx="265" cy="278" rx="180" ry="12" fill="#d4a853" opacity="0.04"/>
+      </svg>
+    </div>
+    <div class="footer-content">
+      <div class="footer-brand" data-reveal-scroll>AURA</div>
+      <p class="footer-tagline" data-reveal-scroll>Crafted Beyond Motion</p>
+      <div class="footer-cta-wrap" data-reveal-scroll>
+        <button class="footer-cta">Acquire Now</button>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 AURA Footwear</span>
+        <span>Handcrafted in Florence</span>
+        <span>Limited Edition</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
